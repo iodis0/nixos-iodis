@@ -14,6 +14,11 @@
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, nix-cachyos-kernel, ... }@inputs: {
@@ -23,6 +28,8 @@
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager
+        inputs.stylix.nixosModules.stylix
+        ./stylix.nix
         { home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
@@ -38,10 +45,10 @@
           # Use the exact nixpkgs revision as defined in this repo to ensure binary cache hits.
             inputs.nix-cachyos-kernel.overlays.pinned
           ];
-          nix.settings = {
-            substituters = [ "https://attic.xuyh0120.win/lantian" ];
-            trusted-public-keys = [ "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" ];
-          };
+#          nix.settings = {
+#            substituters = [ "https://attic.xuyh0120.win/lantian" ];
+#            trusted-public-keys = [ "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" ];
+#          };
           boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
         })
       ];

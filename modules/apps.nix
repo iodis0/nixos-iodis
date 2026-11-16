@@ -18,6 +18,11 @@
     settings.user.email = "iodis@example.com";
   };
 
+  programs.mpv = {
+    enable = true;
+    scripts = [ pkgs.mpvScripts.mpris ];
+  };
+
   xdg.desktopEntries = {
     micro-kitty = {
       name = "Micro (kitty)";
@@ -35,12 +40,19 @@
       categories = [ "Game" ];
     };
     vi-ime = {
-      name = "vi-ime";
+      name = "Vi-ime";
       genericName = "Vietnamese Input Method";
-      exec = "appimage-run /home/iodis/Downloads/vi-ime-7.3.5-x86_64.AppImage";
+      exec = "appimage-run /home/iodis/Downloads/vi-ime.AppImage";
       terminal = false;
       categories = [ "Utility" ];
     };
+    concat = {
+          name = "Con mèo";
+          genericName = "Video Editor";
+          exec = "appimage-run /home/iodis/Downloads/Concat.AppImage";
+          terminal = false;
+          categories = [ "Utility" ];
+        };
   };
   home.packages = [ pkgs.libayatana-appindicator ];
   home.sessionVariables.LD_LIBRARY_PATH =

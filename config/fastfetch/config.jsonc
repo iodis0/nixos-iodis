@@ -1,9 +1,10 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
-        "type": "small",
+        "type": "file",
+        "source": "~/.config/fastfetch/ascii-logo.txt",
         "padding": {
-            "top": 1,
+            "left": 2,
             "right": 2
         }
     },
@@ -13,14 +14,18 @@
             "separator": "blue"
         },
         "constants": [
-            "───────────────────────────────────────────────────────────────────────────",
-            "│\u001b[75C│\u001b[75D"
+            "─────────────────────────────────────────────────────────────────────",
+            "│\u001b[69C│\u001b[68D"
         ]
     },
     "modules": [
         {
-            "format": "{#1}{##BC13FE}╭{$1}╮\u001b[76D {user-name-colored}{at-symbol-colored}{host-name-colored} 💻 💜 ",
+            "format": "{##BC13FE}{user-name-colored}{at-symbol-colored}{host-name-colored} 💻 💜",
             "type": "title"
+        },
+        {
+            "format": "{#1}{##BC13FE}╭{$1}╮",
+            "type": "custom"
         },
         {
             "key": "{##BC13FE}{$2}{#31} kernel   ",
@@ -38,7 +43,6 @@
             "key": "{##BC13FE}{$2}{#35}󰍹 wm       ",
             "type": "wm"
         },
-        
         {
             "key": "{##BC13FE}{$2}{#34} term     ",
             "type": "terminal"
@@ -73,24 +77,17 @@
             "key": "{##BC13FE}{$2}{#36}󰁹 battery  ",
             "type": "battery"
         },
-        
-//        {
-//           "key": "{##BC13FE}{$2}{#31}󰩟 network  ",
-//           "type": "wifi",
-//           "format": "{ssid}"
-//        },
-        {
-            "format": "{#1}{##BC13FE}├{$1}┤",
-            "type": "custom"
-        },
-        {
-            "key": "{##BC13FE}{$2}{#39} colors   ",
-            "type": "colors",
-            "symbol": "circle"
-        },
         {
             "format": "{#1}{##BC13FE}╰{$1}╯",
             "type": "custom"
+        },
+        {
+            "type": "break"
+        },
+        {
+            "key": "{#39} colors   ",
+            "type": "colors",
+            "symbol": "circle"
         }
     ]
 }

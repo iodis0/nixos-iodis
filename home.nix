@@ -17,7 +17,7 @@ in
   home.stateVersion = "25.05";
   home.enableNixpkgsReleaseCheck = false;
 
-  home.packages = with pkgs; [ nil nixpkgs-fmt ripgrep python3 appimage-run ];
+  home.packages = with pkgs; [ nil nixpkgs-fmt python3 appimage-run gcc ];
   home.activation.cleanBrokenSymlinks = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
     $DRY_RUN_CMD find "$HOME/.config" -xtype l -delete 2>/dev/null || true
   '';

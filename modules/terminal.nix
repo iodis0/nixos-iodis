@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 {
   programs.fish = {
@@ -21,7 +21,7 @@
     settings = {
       foreground = "#FF10F0";
       background = "#1a1a1a";
-      background_opacity = "0.5";
+      font_size = lib.mkForce 9.5;
       cursor = "#FF10F0";
       color0 = "#1a1a1a";  color1 = "#ff5555";  color2 = "#50fa7b";  color3 = "#f1fa8c";
       color4 = "#bd93f9";  color5 = "#ff79c6";  color6 = "#8be9fd";  color7 = "#f8f8f2";

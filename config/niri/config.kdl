@@ -77,6 +77,11 @@ overview {
     }
 }
 
+layer-rule {
+    match namespace="^noctalia-wallpaper*"
+    place-within-backdrop true
+}
+
 // ==============================================================================
 // Window Rules
 // ==============================================================================
@@ -103,6 +108,16 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="thunar"
+    opacity 0.8
+}
+
+window-rule {
+	match app-id="codium"
+    opacity 0.8
+}
+
 // ==============================================================================
 // Animations
 // ==============================================================================
@@ -116,7 +131,7 @@ animations {
     }
     window-close {
         duration-ms 200
-        curve "ease-out-cubic"
+        curve "ease-out-quad"
     }
     window-movement {
         spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
@@ -168,7 +183,9 @@ binds {
     Mod+B { spawn "zen-beta"; }
     Mod+F { spawn "thunar"; }
     Mod+Grave { spawn-sh "noctalia-shell ipc call launcher toggle"; }
+    Mod+Space { spawn-sh "noctalia-shell ipc call wallpaper toggle"; }
     Mod+KP_Subtract { spawn-sh "uwsm app -- fcitx5 -d -r"; }
+    Mod+backslash { spawn-sh "pkill vi-im"; }
     Mod+Escape { spawn-sh "noctalia-shell ipc call lockScreen lock"; }
     Mod+P { spawn-sh "codium --disable-features=WaylandFractionalScaleV1"; }
     Print { "screenshot"; }
