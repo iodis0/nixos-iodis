@@ -6,11 +6,6 @@
     systemd.enable = false;
     cli.enable = true;
   };
-  
-  programs.java = {
-    enable = true;
-    package = pkgs.jdk21;
-  };
 
   programs.git = {
     enable = true;

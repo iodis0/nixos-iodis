@@ -115,7 +115,7 @@ window-rule {
 
 window-rule {
 	match app-id="codium"
-    opacity 0.8
+    opacity 0.85
 }
 
 // ==============================================================================
@@ -171,7 +171,7 @@ environment {
     CLUTTER_BACKEND "wayland"
     ELECTRON_OZONE_PLATFORM_HINT "auto"
 
-    LIBVA_DRIVER_NAME "iHD"  // Intel media driver (intel-media-driver), khớp hardware.graphics
+    LIBVA_DRIVER_NAME "iHD"
 }
 
 // ==============================================================================
@@ -192,8 +192,8 @@ binds {
     Ctrl+Alt+Delete { spawn "shutdown" "now"; }
 
     // --- Session ---
-    Mod+Shift+L { quit; }
-    Mod+Shift+Escape { show-hotkey-overlay; }
+    Mod+L { show-hotkey-overlay; }
+    Mod+Shift+Escape { quit; }
 
     // --- Window ---
     Mod+Q { close-window; }
