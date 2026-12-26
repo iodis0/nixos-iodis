@@ -105,12 +105,6 @@
     ];
   };
 
-  # Uncomment these variables if you enable fcitx5 and need the environment setup.
-  # environment.sessionVariables = {
-  #   QT_IM_MODULE = "fcitx";
-  #   XMODIFIERS = "@im=fcitx";
-  # };
-
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
